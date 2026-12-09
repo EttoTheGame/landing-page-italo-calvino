@@ -1,0 +1,247 @@
+:root {
+    --paper: #eee5d3;
+    --ink: #241e1a;
+    --wine: #642b30;
+    --muted: #71665a;
+    --rule: rgba(36, 30, 26, 0.62);
+    --serif: "EB Garamond", Georgia, serif;
+    --mono: "DM Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: #d3cbbb;
+    color: var(--ink);
+    font-family: var(--serif);
+}
+a { color: inherit; text-decoration: none; }
+.page-frame {
+    width: min(100% - 32px, 1180px);
+    margin: 16px auto;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+}
+
+/* Testata e navigazione */
+.site-header {
+    min-height: 72px;
+    padding: 14px 4.5%;
+    display: grid;
+    grid-template-columns: 0.7fr 1.35fr 2fr 0.6fr;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--rule);
+    font: 9px var(--mono);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+.brand { font: 500 12px/0.93 var(--mono); letter-spacing: -0.07em; }
+.header-edition { margin: 0; color: var(--muted); }
+.site-header nav { display: flex; justify-content: center; gap: 24px; }
+.site-header nav a, .index-link, .read-link, .back-to-top { transition: opacity 180ms ease; }
+.site-header nav a:hover, .index-link:hover, .read-link:hover, .back-to-top:hover { opacity: 0.55; }
+.index-link { justify-self: end; }
+.index-link span { font-size: 15px; margin-left: 6px; }
+.eyebrow { margin: 0; font: 9px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Apertura con tre copertine originali della collana */
+.hero {
+    min-height: 520px;
+    padding: 7% 7%;
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    align-items: center;
+    gap: 8%;
+}
+.hero h1 {
+    margin: 28px 0 24px;
+    font: 400 clamp(56px, 7vw, 88px)/0.82 var(--serif);
+    letter-spacing: -0.055em;
+}
+h1 em, h2 em { color: var(--wine); font-weight: 400; }
+.hero-description { max-width: 325px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.read-link {
+    display: inline-block;
+    margin-top: 24px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--ink);
+    font: 9px var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.read-link span { margin-left: 12px; font-size: 14px; }
+.hero-display {
+    position: relative;
+    min-height: 405px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--wine);
+}
+.hero-number {
+    position: absolute;
+    top: 3%;
+    left: 15%;
+    color: rgba(238, 229, 211, 0.13);
+    font: 300 190px/1 var(--serif);
+}
+.hero-covers { position: relative; z-index: 1; width: 73%; height: 75%; display: flex; align-items: center; justify-content: center; gap: 7%; }
+.cover-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+.hero-covers .cover-art { width: 29%; aspect-ratio: 0.64; box-shadow: 6px 9px 16px rgba(0, 0, 0, 0.32); }
+.hero-covers .cover-sentiero { transform: rotate(-6deg) translateY(-4px); }
+.hero-covers .cover-visconte { transform: rotate(4deg) translateY(3px); }
+.hero-covers .cover-barone { transform: rotate(-1deg) translateY(30px); }
+.hero-caption { position: absolute; right: 6%; bottom: 1%; color: var(--paper); font: 9px/1.35 var(--mono); text-align: right; }
+
+/* Calvino e la sua scrittura */
+.calvino-intro {
+    min-height: 290px;
+    padding: 5.5% 7%;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 0.7fr 1.35fr 0.8fr;
+    align-items: center;
+    gap: 5%;
+}
+.calvino-intro .eyebrow { align-self: start; }
+.calvino-intro h2, .project-heading h2 {
+    margin: 0;
+    font: 400 clamp(48px, 6vw, 76px)/0.84 var(--serif);
+    letter-spacing: -0.045em;
+}
+.intro-note { align-self: start; justify-self: end; max-width: 210px; margin: 15px 0 0; font-size: 14px; line-height: 1.45; }
+.biography {
+    min-height: 390px;
+    padding: 6.5% 7%;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 12%;
+}
+.biography-quote blockquote { max-width: 420px; margin: 34px 0 20px; font: italic 33px/0.98 var(--serif); letter-spacing: -0.025em; }
+.ornament { color: var(--wine); font-size: 24px; }
+.biography-copy { padding-top: 38px; font-size: 14px; line-height: 1.55; }
+.biography-copy p { margin: 0 0 18px; }
+.bio-facts, .project-facts { margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 25px; }
+.bio-facts div, .project-facts div { padding: 10px 0; border-top: 1px solid var(--rule); }
+.bio-facts dt, .project-facts dt { margin-bottom: 5px; font: 8px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+.bio-facts dd, .project-facts dd { margin: 0; font-size: 12px; }
+
+/* Presentazione della collaborazione editoriale */
+.project-heading {
+    min-height: 230px;
+    padding: 5% 7%;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    grid-template-columns: 0.7fr 1.3fr 0.8fr;
+    align-items: center;
+    gap: 6%;
+}
+.project-heading .eyebrow { align-self: start; }
+.project-heading h2 em { color: #b77167; }
+.project-heading > p:last-child { max-width: 220px; justify-self: end; font-size: 13px; line-height: 1.45; }
+.project-story {
+    min-height: 350px;
+    padding: 6% 7%;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    gap: 12%;
+    border-top: 1px solid #82766a;
+}
+.story-copy { max-width: 600px; }
+.story-copy .eyebrow { margin-bottom: 22px; color: #bd8a70; }
+.story-copy p:not(.eyebrow) { margin: 0 0 16px; max-width: 590px; font-size: 21px; line-height: 1.1; }
+.project-facts { display: block; margin: 0; padding: 17px 20px; border: 1px solid #958574; }
+.project-facts div { border-color: #62574c; }
+.project-facts dt { color: #bd8a70; }
+.project-facts dd { font-size: 15px; }
+.design-principles {
+    padding: 0 7% 6%;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+.principle-card { min-height: 305px; padding: 20px; border: 1px solid #958574; display: flex; flex-direction: column; align-items: flex-start; }
+.principle-card .eyebrow { color: #bd8a70; }
+.principle-card h3 { margin: 20px 0 12px; font: 400 30px/0.95 var(--serif); }
+.principle-card > p:last-of-type { max-width: 255px; margin: 0; color: #d4c9ba; font-size: 12px; line-height: 1.45; }
+.small-cover { width: 82px; margin-top: auto; aspect-ratio: 0.64; border: 1px solid rgba(238, 229, 211, 0.55); }
+.closing-quote { min-height: 165px; padding: 4% 7%; display: grid; place-items: center; text-align: center; }
+.closing-quote p { max-width: 750px; margin: 0; color: var(--wine); font: italic 27px/1 var(--serif); }
+
+/* Galleria finale: solo le copertine, come nel frame Figma */
+.cover-gallery { padding: 6% 7%; background: var(--wine); }
+.cover-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 24px; }
+.gallery-cover { width: 100%; aspect-ratio: 0.64; }
+
+.site-footer {
+    min-height: 115px;
+    padding: 22px 5%;
+    display: grid;
+    grid-template-columns: 0.7fr 2fr 1fr;
+    align-items: center;
+    gap: 15px;
+    font: 9px/1.5 var(--mono);
+    text-transform: uppercase;
+}
+.site-footer p { margin: 0; color: var(--muted); }
+.back-to-top { justify-self: end; }
+
+@media (max-width: 760px) {
+    .page-frame { width: calc(100% - 18px); margin: 9px auto; }
+    .site-header { grid-template-columns: 1fr 1fr auto; min-height: 62px; padding: 12px 5%; }
+    .header-edition { justify-self: center; font-size: 7px; }
+    .site-header nav { display: none; }
+    .hero { min-height: 0; padding: 12% 7%; grid-template-columns: 1fr; gap: 35px; }
+    .hero h1 { font-size: clamp(58px, 15vw, 82px); }
+    .hero-display { min-height: 360px; }
+    .hero-number { font-size: 150px; }
+    .hero-covers { width: 74%; }
+    .calvino-intro { min-height: 270px; padding: 8% 7%; grid-template-columns: 1fr 1.3fr; gap: 15px; }
+    .calvino-intro .eyebrow { grid-column: 1 / -1; }
+    .calvino-intro h2 { font-size: 55px; }
+    .intro-note { max-width: 180px; font-size: 12px; }
+    .biography { padding: 9% 7%; grid-template-columns: 1fr; gap: 10px; }
+    .biography-quote blockquote { font-size: 30px; }
+    .biography-copy { padding-top: 5px; }
+    .project-heading { min-height: 260px; padding: 8% 7%; grid-template-columns: 1fr 1.2fr; gap: 20px; }
+    .project-heading .eyebrow { grid-column: 1 / -1; }
+    .project-heading h2 { font-size: 55px; }
+    .project-heading > p:last-child { max-width: 170px; font-size: 11px; }
+    .project-story { padding: 9% 7%; grid-template-columns: 1fr; gap: 20px; }
+    .story-copy p:not(.eyebrow) { font-size: 18px; }
+    .project-facts { width: 100%; }
+    .design-principles { padding: 0 7% 9%; grid-template-columns: 1fr; gap: 12px; }
+    .principle-card { min-height: 230px; }
+    .principle-card > p:last-of-type { max-width: 310px; }
+    .small-cover { width: 68px; margin-top: 20px; }
+    .closing-quote { min-height: 150px; }
+    .closing-quote p { font-size: 22px; }
+    .cover-gallery { padding: 8% 7%; }
+    .cover-grid { gap: 13px; }
+    .site-footer { grid-template-columns: 0.7fr 1.8fr; padding: 20px 5%; }
+    .back-to-top { grid-column: 2; justify-self: end; }
+}
+
+@media (max-width: 420px) {
+    .header-edition { font-size: 6px; }
+    .hero h1 { font-size: 55px; }
+    .hero-display { min-height: 300px; }
+    .calvino-intro h2, .project-heading h2 { font-size: 45px; }
+    .intro-note { font-size: 11px; }
+    .cover-grid { gap: 9px; }
+}
